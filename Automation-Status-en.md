@@ -59,10 +59,38 @@ The engine distinguishes **how** a resource is blocked and shows it in the table
   finishes honestly («the deferral budget is exhausted, the direct path kept confirming»). Events
   are worded «taken off the bypass».
 
+### Family legs (the site as a whole)
+
+Once a site rides the bypass (learned by the engine, pinned manually, or carrying fresh pain), its
+dependencies — sibling domains and bare CDN/IP edges observed alongside the site — **follow its
+leg without a verdict of their own**: the site works as a whole, like in «Everything through node».
+
+- **In the table**: the «Family» badge, the reason «follows the leg of …anchor…», and the ⛓ button
+  in the row to unbind from the family (an unbind survives restarts; with a live anchor the host
+  may come back on its own).
+- **Reversible by construction**: the anchor dying, losing freshness, or clearing the list dims
+  the family on its own; freshness is 24 h for domains, 6 h for IP edges.
+- **Anchor liveness**: the family is active while the anchor is alive by LAN-traffic observation
+  or by fresh pain; QUIC measurements alone do not extend the anchor.
+- **Caps**: at most 256 members per family (domains ≤64, IP edges ≤48; fewer in the «Lite»
+  profile).
+- **Hard rules stay RU-only**: hard rules are never split; a RU service on a foreign TLD that
+  resolves into Russian networks does not become a family member — Russian resources always ride
+  direct. The QUIC drop follows the family leg.
+
+### The honest CDN layer
+
+Addresses in shared CDN/cloud ranges are **never learned standalone** (shared edges answer probes
+unreliably): such an address shows in the table with the «CDN class» status and rides the bypass
+only together with its site family, when observed alongside it. No «excluding IP» spam in the log
+— each such decision is visible as a fact in the table.
+
 ### The resource table
 
 - The **Resource** column holds a domain or an IP address; the **Type** column shows the entry
   kind and the probe verdict.
+- **Search and filters**: substring search by name/IP; filters for «All entries», «Learned
+  (engine)», «Manual pins», «Family members», «Blocked only», «Direct only».
 - Entries are written atomically — status cards never show «half a file».
 
 ### RU-internet protection
