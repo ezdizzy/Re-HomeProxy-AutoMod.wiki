@@ -3,7 +3,7 @@
 # Routing Master
 
 The routing control center: two pages that together decide «which resource rides which exit» —
-**Blocking bypass** (transport-layer engines and strategies) and **Service rules** (which service rides
+**Strategy master** (transport-layer engines and strategies) and **Service rules** (which service rides
 which exit).
 
 > Both work in the **«Blocking bypass»** mode. In «Everything via node» all traffic is tunneled
@@ -26,7 +26,7 @@ or ByeDPI instead of the proxy — that saves subscription traffic.
 
 ---
 
-## The «Blocking bypass» page
+## The «Strategy master» page
 
 ### Provider diagnostics
 
@@ -106,7 +106,9 @@ Every rule = a **source list** + an **exit**. The lists are community-maintained
   Xbox;
 - **Other**: international news, anime, HDRezka, adult, geo-blocked services.
 
-Re-adding the same source is marked — only the first rule takes effect.
+Re-adding the same source is marked — only the first rule takes effect. A custom-list rule can
+be deleted row by row — the button in the row; the list pipeline is checked automatically by
+the CI hub with a sha256 gate.
 
 ### Pins
 
